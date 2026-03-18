@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 Jars Money System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f7fb;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .jar {
+      width: 150px;
+      height: 200px;
+      border-radius: 20px;
+      background: #ddd;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .fill {
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      height: 0;
+      transition: height 0.5s;
+    }
+
+    .save { background: #4caf50; }
+    .spend { background: #2196f3; }
+    .share { background: #ff9800; }
+
+    .label {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .controls {
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+      width: 100px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💰 3 Jars Money System</h1>
+
+  <div class="container">
+    <div>
+      <div class="jar">
+        <div id="saveFill" class="fill save"></div>
+      </div>
+      <div class="label">Save</div>
+      <div id="saveAmount">₹0</div>
+    </div>
+
+    <div>
+      <div class="jar">
+        <div id="spendFill" class="fill spend"></div>
+      </div>
+      <div class="label">Spend</div>
+      <div id="spendAmount">₹0</div>
+    </div>
+
+    <div>
+      <div class="jar">
+        <div id="shareFill" class="fill share"></div>
+      </div>
+      <div class="label">Share</div>
+      <div id="shareAmount">₹0</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <h3>Add Money</h3>
+    <input type="number" id="moneyInput" placeholder="Enter ₹">
+    <br>
+    <button onclick="distributeMoney()">Add & Distribute</button>
+  </div>
+
+  <script>
+    let save = 0;
+    let spend = 0;
+    let share = 0;
+
+    function distributeMoney() {
+      let amount = parseInt(document.getElementById('moneyInput').value);
+      if (isNaN(amount) || amount <= 0) {
+        alert('Enter valid amount');
+        return;
+      }
+
+      let savePart = amount * 0.4;
+      let spendPart = amount * 0.5;
+      let sharePart = amount * 0.1;
+
+      save += savePart;
+      spend += spendPart;
+      share += sharePart;
+
+      updateUI();
+    }
+
+    function updateUI() {
+      document.getElementById('saveAmount').innerText = '₹' + Math.round(save);
+      document.getElementById('spendAmount').innerText = '₹' + Math.round(spend);
+      document.getElementById('shareAmount').innerText = '₹' + Math.round(share);
+
+      let total = save + spend + share;
+
+      document.getElementById('saveFill').style.height = (save / total * 100) + '%';
+      document.getElementById('spendFill').style.height = (spend / total * 100) + '%';
+      document.getElementById('shareFill').style.height = (share / total * 100) + '%';
+    }
+  </script>
+
+</body>
+</html>
